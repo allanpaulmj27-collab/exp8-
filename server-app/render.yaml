@@ -1,0 +1,16 @@
+# Render service manifest (optional).
+# You can use this to deploy the service via Render's Infrastructure as Code.
+# Do NOT put secrets (passwords) in this file. Set them in the Render dashboard as environment variables.
+
+services:
+  - type: web
+    name: marketplace-backend
+    env: node
+    region: oregon
+    branch: main
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    # Do not include secret env vars here. Set these in the Render dashboard:
+    # - MONGODB_URI_TEMPLATE (e.g. mongodb+srv://allan_1234:<db_password>@cluster0.lkitjdb.mongodb.net/marketplace?appName=Cluster0)
+    # - DB_PASSWORD
